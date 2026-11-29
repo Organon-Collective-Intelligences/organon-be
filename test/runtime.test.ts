@@ -1,0 +1,5 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {checkRuntime,expectedRuntime} from '../src/runtime/client.ts';
+test('authenticates against the versioned runtime without sending business records',async()=>{let called=false;const result=await checkRuntime(async(url,init)=>{assert.equal(url,'/api/account/runtime/manifest');assert.equal(init?.credentials,'same-origin');assert.equal(init?.body,undefined);assert.equal(init?.method,undefined);called=true;return Response.json(expectedRuntime);});assert.equal(called,true);assert.equal(result.status,'connected');});
+test('distinguishes sign-in, incompatible and unavailable states',async()=>{assert.equal((await checkRuntime(async()=>new Response(null,{status:401}))).status,'sign-in-required');assert.equal((await checkRuntime(async()=>Response.json({schema:'future'}))).status,'incompatible');assert.equal((await checkRuntime(async()=>{throw new Error('private diagnostic');})).status,'unavailable');assert.equal((await checkRuntime(async()=>new Response(null,{status:503}))).status,'unavailable');});
