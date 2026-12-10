@@ -1,7 +1,29 @@
 <script setup lang="ts">
-import {ref} from 'vue'
-import {checkRuntime} from '../runtime/client.ts'
-const message=ref('Mettle connection has not been checked.'),busy=ref(false)
-async function check(){busy.value=true;message.value=(await checkRuntime()).message;busy.value=false}
+import { onMounted, ref } from 'vue'
+import { checkRuntime, type RuntimeConnection } from '../runtime/client.ts'
+
+const connection = ref<RuntimeConnection>()
+const busy = ref(false)
+
+async function check() {
+  busy.value = true
+  try {
+    connection.value = await checkRuntime()
+  } finally {
+    busy.value = false
+  }
+}
+
+onMounted(check)
 </script>
-<template><section aria-label="Mettle connection" style="padding:1rem;border-bottom:1px solid #d8e1dc"><p role="status">{{message}}</p><button type="button" :disabled="busy" @click="check">{{busy?'Checking…':'Check Mettle connection'}}</button><p>BE is an independent business workspace. Its sample people and test counts are illustrative. This connection does not publish business records or grant agents access to banking, CRM or marketing services.</p></section></template>
+<template>
+  <section aria-label="Mettle connection" style="padding: 1rem; border-bottom: 1px solid #d8e1dc">
+    <p role="status">{{ connection?.message ?? 'Checking Mettle connection…' }}</p>
+    <a v-if="connection?.status === 'sign-in-required'" class="text-link" href="/api/account/login">
+      Sign in to Mettle
+    </a>
+    <button v-else type="button" :disabled="busy" @click="check">
+      {{ busy ? 'Checking…' : 'Check Mettle connection' }}
+    </button>
+  </section>
+</template>

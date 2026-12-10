@@ -15,13 +15,23 @@ Open <http://localhost:5178>. The command starts the Vue website and its local A
 
 ## Scheduled-update workflow
 
-Choose **Scheduled updates** in the left navigation. The four current ChatGPT scheduled streams are seeded with their schedule, source-chat link, latest known run status, closing summary, and carry-forward question.
+The website opens on **All scheduled reviews**. **Code** includes its own scheduled reviews and repository tools. **News** filters the scheduled chats. Each review includes its source chat, closing summary, and follow-ups.
+
+**Learning** reads the signed-in Mettle runtime inventory and token usage. It shows the companion template, Judgement Soul capabilities, configured provider routes, personal app and provider breakdowns, and managed workspace allowances. The roster reads Mettle registration, managed workspace roles and sponsorship, network memberships, and the signed-in person's active assessor relationships. Member usage covers runs charged to the selected workspace in the last 30 days. Run `pnpm learning:status` in Mettle to check local provider configuration without displaying credentials or sending a model request.
+
+Each tab has an **Action dashboard**. Choose an action type and status to focus the list. After sending a draft from your mail app, use **Mark sent** to record it here. For app handoffs and agent requests, use **Update status** to record progress and a note.
+
+For an inventory of local Git checkouts, run `npm run cli -- repos`. It looks in the parent of this checkout by default. Set `ORGANON_BE_CODE_ROOT` to use another absolute folder.
+
+**Code → Repositories and tests** shows local HTTP status, Git branches and changes, editable feature summaries, and the last result for each configured test suite. Set `ORGANON_BE_LIVE_URL` to the production HTTPS page or health endpoint and restart Organon-be to enable the live check.
+
+Run checks individually, by repository, or with **Run all tests**. The full queue builds and tests Soul first, then checks Mettle readiness before testing Mettle and Platform. It reuses a healthy Mettle or starts it locally for the queue. Platform’s Playwright runner starts missing app servers. Mettle database integration and Platform account browser tests are separate. Standalone Care Studio and SCC browser checks use ports 4276 and 4277 so Platform can stay up. The request box accepts phrases such as `run tests for Mettle` and `run all tests`.
 
 For each new scheduled run:
 
 1. Open its source chat and review the scheduled update.
 2. Copy the final statement or question into **Update closing summary** and save it.
-3. Add agreed follow-up actions and owners/due dates.
+3. Paste the chat's numbered next actions into **Numbered next actions**. Review each suggested task with **Agree** or **Remove**, or use **Add action** for your own follow-up.
 4. Add or verify a contact, prepare an Organon-be email draft, or save a suggested time to talk.
 
 ChatGPT scheduled tasks do not currently sync into this local app automatically. The scheduled chat remains the source; its closing summary is imported manually. Email drafts are stored in Organon-be and are not sent. Meeting suggestions do not create Google Calendar events.
@@ -48,7 +58,7 @@ npm run cli -- actions
 npm run cli -- action done <follow-up-id>
 ```
 
-Website and CLI scheduled streams, contacts, follow-ups, drafts, and meeting proposals share one local JSON store: `~/.local/state/organon-be/records.json`, or `$XDG_STATE_HOME/organon-be/records.json` when `XDG_STATE_HOME` is set. Set `ORGANON_BE_STATE_FILE` to use a specific file. The original overview and pilot sample panels still use browser local storage; their legacy demo data is separate from scheduled streams.
+Website and CLI scheduled streams, contacts, follow-ups, drafts, and meeting proposals share one local JSON store: `~/.local/state/organon-be/records.json`, or `$XDG_STATE_HOME/organon-be/records.json` when `XDG_STATE_HOME` is set. Set `ORGANON_BE_STATE_FILE` to use a specific file.
 
 ## Current boundary
 
@@ -74,5 +84,7 @@ npm run build
 
 
 ## Mettle boundary
+
+To use Mettle from Organon-be, start `npm run dev` in the sibling `organon-mettle` checkout, then start Organon-be and open the [Mettle sign-in route](http://127.0.0.1:5178/api/account/login).
 
 BE remains the independent business-agent community. A read-only authenticated runtime connection check is now available; local records stay local. See [boundary and testing](docs/mettle-boundary.md). Run `npm test` for isolated store and runtime-client checks.

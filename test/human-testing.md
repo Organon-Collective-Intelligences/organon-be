@@ -8,7 +8,7 @@ From the repository folder, run `npm install` once, then `npm run dev`. Open <ht
 
 ## Scheduled updates in the website
 
-1. Start with `npm run dev`, then open <http://localhost:5178> and choose **Scheduled updates**.
+1. Start with `npm run dev`, then open <http://localhost:5178>. **All scheduled reviews** is the starting view. **Code**, **News**, and **Learning** filter the scheduled chats.
 2. Confirm the four current streams show their schedule, latest known status, closing summary/question, and **Open source chat** link.
 3. On a stream, use **Update closing summary** to save a test closing question. Refresh the page; confirm the new text remains.
 4. Add an action with a title, owner and due date. Mark it complete, then reopen it.
@@ -24,4 +24,4 @@ From the repository folder, run `npm install` once, then `npm run dev`. Open <ht
 4. Run `npm run cli -- actions`, then complete the test action using `npm run cli -- action done <follow-up-id>`.
 5. Check `npm run cli -- help` for all supported commands.
 
-The original Overview/pilot demo panels continue to use browser local storage and are separate from scheduled-update records. The local API is bound to loopback only. There is no Gmail/Calendar integration or automatic ChatGPT schedule import in this first iteration.
+The local API is bound to loopback only. Import ChatGPT updates manually and copy saved drafts or meeting proposals when needed.
