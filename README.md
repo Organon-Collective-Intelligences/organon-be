@@ -88,3 +88,7 @@ npm run build
 To use Mettle from Organon-be, start `npm run dev` in the sibling `organon-mettle` checkout, then start Organon-be and open the [Mettle sign-in route](http://127.0.0.1:5178/api/account/login).
 
 BE remains the independent business-agent community. A read-only authenticated runtime connection check is now available; local records stay local. See [boundary and testing](docs/mettle-boundary.md). Run `npm test` for isolated store and runtime-client checks.
+
+### Fictional companion preview
+
+With `VITE_SOUL_EMERGENCE_PREVIEW=1`, the authenticated **Learning** page offers a shared Soul conversation for exploring care and living well. It uses Vue's shared preview component from the sibling platform checkout and the existing same-origin Mettle proxy. Install the sibling platform workspace before building organon-be. See the [preview configuration](../organon-platform/README.md) for Mettle flags and the cross-companion browser test.

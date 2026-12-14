@@ -2,8 +2,10 @@
 import { computed, onMounted, ref } from 'vue'
 import { Coins, RefreshCw, UsersRound, Workflow } from '@lucide/vue'
 import { appName, learningSignInReturn, providerName, readLearningDashboard } from '../runtime/learning'
+import EmergencePreview from '../../../organon-platform/packages/experience-player/src/EmergencePreview.vue'
 import LearningRoster from './LearningRoster.vue'
 
+const showEmergencePreview = import.meta.env.VITE_SOUL_EMERGENCE_PREVIEW === '1'
 const dashboard = ref<Awaited<ReturnType<typeof readLearningDashboard>>>()
 const loading = ref(false)
 const issue = ref('')
@@ -60,6 +62,8 @@ onMounted(load)
       <p v-else-if="issue === 'needs-update' || issue === 'incompatible'">Restart Mettle with the updated learning dashboard endpoint.</p>
       <p v-else>Mettle learning data is unavailable. Check the local Mettle service and try again.</p>
     </div>
+
+    <EmergencePreview v-if="showEmergencePreview && ops?.soul.enabled" application-id="organon-be" companion-name="organon-be" />
 
     <section aria-labelledby="learning-runtime">
       <h2 id="learning-runtime"><Workflow :size="18" /> Runtime and providers</h2>
